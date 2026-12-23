@@ -1,0 +1,15 @@
+diff --git a/russh/src/keys/agent/server.rs b/russh/src/keys/agent/server.rs
+index 08dc9c5..5d89926 100644
+--- a/russh/src/keys/agent/server.rs
++++ b/russh/src/keys/agent/server.rs
+@@ -318,9 +318,7 @@ impl<S: AsyncRead + AsyncWrite + Send + Unpin + 'static, A: Agent + Send + Sync
+                     lifetime = Some(seconds);
+                     c.push(Constraint::KeyLifetime { seconds });
+                 } else if t == msg::CONSTRAIN_CONFIRM {
+-                    if !c.contains(&Constraint::Confirm) {
+-                        c.push(Constraint::Confirm)
+-                    }
++                    c.push(Constraint::Confirm)
+                 } else {
+                     return Ok(false);
+                 }

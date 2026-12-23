@@ -1,0 +1,14 @@
+/third_party/
+/lean/.lake/
+/harness/target/
+/__pycache__/
+**/__pycache__/
+*.pyc
+/.pytest_cache/
+/.ruff_cache/
+/.venv/
+/build/
+/out/
+/tmp/
+*.o
+*.a

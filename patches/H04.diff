@@ -1,0 +1,16 @@
+diff --git a/russh/src/keys/agent/server.rs b/russh/src/keys/agent/server.rs
+index 08dc9c5..a00c482 100644
+--- a/russh/src/keys/agent/server.rs
++++ b/russh/src/keys/agent/server.rs
+@@ -27,10 +27,7 @@ struct KeyStore(Arc<RwLock<HashMap<Vec<u8>, (Arc<PrivateKey>, Option<Instant>, V
+ 
+ impl KeyStore {
+     fn purge_expired(&self) {
+-        if let Ok(mut keys) = self.0.write() {
+-            let now = Instant::now();
+-            keys.retain(|_, (_, expiry, _)| expiry.is_none_or(|expiry| expiry > now));
+-        }
++        let _ = &self.0;
+     }
+ }
+ 

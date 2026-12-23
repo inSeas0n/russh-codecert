@@ -1,0 +1,134 @@
+{
+  "schema_version": "upstream-pin-v1",
+  "upstream_repo": "https://github.com/Eugeny/russh",
+  "upstream_tag": "v0.67.1",
+  "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+  "license": "Apache-2.0",
+  "language": "rust",
+  "canonicalization": "lf_normalized_utf8_bytes",
+  "pinned_files_count": 20,
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "lf_bytes": 837,
+      "sha256_lf": "11257042e918c879c40013c90540000c46303460456c0e7fe493acb5eeae097c"
+    },
+    {
+      "path": "LICENSE.txt",
+      "lf_bytes": 11358,
+      "sha256_lf": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "pageant/Cargo.toml",
+      "lf_bytes": 1347,
+      "sha256_lf": "f12de477fe0ea661814edad978a1543bbf9d5f2c22dc3fab40ee7b524d91b781"
+    },
+    {
+      "path": "pageant/src/wmmessage.rs",
+      "lf_bytes": 7439,
+      "sha256_lf": "9fd91100493eefef308109b75ccf2f875f4e88807d1a67fb7f54f2edd1d0e858"
+    },
+    {
+      "path": "russh-config/Cargo.toml",
+      "lf_bytes": 627,
+      "sha256_lf": "87abe040059879672b9375ddb4b8ce3c8a2fe3aabe26924d2981693c00c4af29"
+    },
+    {
+      "path": "russh-config/src/lib.rs",
+      "lf_bytes": 21566,
+      "sha256_lf": "67256ed4f851e8bd59fd7159706dc29f72b0563b163624436e4d72e89ed6e748"
+    },
+    {
+      "path": "russh/Cargo.toml",
+      "lf_bytes": 6912,
+      "sha256_lf": "4d0c529285232690519bc45ae4b82bdd582f7c8fbd062c377572eca49f6f0c94"
+    },
+    {
+      "path": "russh/src/cipher/mod.rs",
+      "lf_bytes": 16964,
+      "sha256_lf": "a0e5c41ecd06b22bfb487300c7e5f5823c583e4a87124613094d2ef0045a7dbd"
+    },
+    {
+      "path": "russh/src/client/encrypted.rs",
+      "lf_bytes": 82894,
+      "sha256_lf": "6ae35ca9af7b6977c116a6cd65985d758e2e7b5ddf6342650c8c540f22f60828"
+    },
+    {
+      "path": "russh/src/client/mod.rs",
+      "lf_bytes": 150075,
+      "sha256_lf": "a8bc8026a64043a9c7258cb40d03766e78b4373347ef5d0efadf2b9500077631"
+    },
+    {
+      "path": "russh/src/compression.rs",
+      "lf_bytes": 16076,
+      "sha256_lf": "ce5f09762ee2c7313b83122323822f11d1b897ce2e3fe22ec5820725be11c312"
+    },
+    {
+      "path": "russh/src/kex/curve25519.rs",
+      "lf_bytes": 7490,
+      "sha256_lf": "31a622f7b160838ea3f3ae82343adfca326930a502ada80175164fd491d9070c"
+    },
+    {
+      "path": "russh/src/kex/hybrid_mlkem.rs",
+      "lf_bytes": 12708,
+      "sha256_lf": "8af800a4a9943e88f76c4fea96a8b5b31160f5c23a71b06ffb5b7010e750dde0"
+    },
+    {
+      "path": "russh/src/keys/agent/server.rs",
+      "lf_bytes": 25295,
+      "sha256_lf": "954038cd42947738e2da22d6670afb85abfa3ebed9c79f8d621eeaeec5d1f76e"
+    },
+    {
+      "path": "russh/src/negotiation.rs",
+      "lf_bytes": 39863,
+      "sha256_lf": "6c9a80e1837d61142a0928bc5383c4b0110aeafceccb60d195a5559dd877f5b2"
+    },
+    {
+      "path": "russh/src/parsing.rs",
+      "lf_bytes": 9771,
+      "sha256_lf": "d3849f73f4de9de5857a6a7a5c180b2f65a5c27e6bf6cf880390d7148a27a7ff"
+    },
+    {
+      "path": "russh/src/server/encrypted.rs",
+      "lf_bytes": 94080,
+      "sha256_lf": "b1f94354c2c7827be11c166f8d36575123ffe6b4e02a771d54d6674d0e46689e"
+    },
+    {
+      "path": "russh/src/server/mod.rs",
+      "lf_bytes": 52495,
+      "sha256_lf": "760ecd2ecdf2b3a32469be503c0806a363c637aecc0faed3ce502996fa73901b"
+    },
+    {
+      "path": "russh/src/server/session.rs",
+      "lf_bytes": 73748,
+      "sha256_lf": "d01a24992a8c52bf4d883f106c16b912b555faa6c9a45c7306ee6ac677057a72"
+    },
+    {
+      "path": "russh/src/session.rs",
+      "lf_bytes": 62475,
+      "sha256_lf": "2fe839ffb74d2f3bc052bd1b2ae1c27d1a71732265d0c79a2532e21f293de11d"
+    }
+  ],
+  "file_sha256": {
+    "Cargo.toml": "11257042e918c879c40013c90540000c46303460456c0e7fe493acb5eeae097c",
+    "LICENSE.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "pageant/Cargo.toml": "f12de477fe0ea661814edad978a1543bbf9d5f2c22dc3fab40ee7b524d91b781",
+    "pageant/src/wmmessage.rs": "9fd91100493eefef308109b75ccf2f875f4e88807d1a67fb7f54f2edd1d0e858",
+    "russh-config/Cargo.toml": "87abe040059879672b9375ddb4b8ce3c8a2fe3aabe26924d2981693c00c4af29",
+    "russh-config/src/lib.rs": "67256ed4f851e8bd59fd7159706dc29f72b0563b163624436e4d72e89ed6e748",
+    "russh/Cargo.toml": "4d0c529285232690519bc45ae4b82bdd582f7c8fbd062c377572eca49f6f0c94",
+    "russh/src/cipher/mod.rs": "a0e5c41ecd06b22bfb487300c7e5f5823c583e4a87124613094d2ef0045a7dbd",
+    "russh/src/client/encrypted.rs": "6ae35ca9af7b6977c116a6cd65985d758e2e7b5ddf6342650c8c540f22f60828",
+    "russh/src/client/mod.rs": "a8bc8026a64043a9c7258cb40d03766e78b4373347ef5d0efadf2b9500077631",
+    "russh/src/compression.rs": "ce5f09762ee2c7313b83122323822f11d1b897ce2e3fe22ec5820725be11c312",
+    "russh/src/kex/curve25519.rs": "31a622f7b160838ea3f3ae82343adfca326930a502ada80175164fd491d9070c",
+    "russh/src/kex/hybrid_mlkem.rs": "8af800a4a9943e88f76c4fea96a8b5b31160f5c23a71b06ffb5b7010e750dde0",
+    "russh/src/keys/agent/server.rs": "954038cd42947738e2da22d6670afb85abfa3ebed9c79f8d621eeaeec5d1f76e",
+    "russh/src/negotiation.rs": "6c9a80e1837d61142a0928bc5383c4b0110aeafceccb60d195a5559dd877f5b2",
+    "russh/src/parsing.rs": "d3849f73f4de9de5857a6a7a5c180b2f65a5c27e6bf6cf880390d7148a27a7ff",
+    "russh/src/server/encrypted.rs": "b1f94354c2c7827be11c166f8d36575123ffe6b4e02a771d54d6674d0e46689e",
+    "russh/src/server/mod.rs": "760ecd2ecdf2b3a32469be503c0806a363c637aecc0faed3ce502996fa73901b",
+    "russh/src/server/session.rs": "d01a24992a8c52bf4d883f106c16b912b555faa6c9a45c7306ee6ac677057a72",
+    "russh/src/session.rs": "2fe839ffb74d2f3bc052bd1b2ae1c27d1a71732265d0c79a2532e21f293de11d"
+  }
+}

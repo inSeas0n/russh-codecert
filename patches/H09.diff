@@ -1,0 +1,37 @@
+diff --git a/russh/src/server/encrypted.rs b/russh/src/server/encrypted.rs
+index ad8543b..b327bfb 100644
+--- a/russh/src/server/encrypted.rs
++++ b/russh/src/server/encrypted.rs
+@@ -1611,9 +1611,6 @@ impl Session {
+             }
+             msg::CHANNEL_EXTENDED_DATA | msg::CHANNEL_DATA => {
+                 let channel_num = map_err!(ChannelId::decode(r))?;
+-                if !self.common.is_established_channel(channel_num) {
+-                    return Ok(());
+-                }
+ 
+                 let ext = if msg == msg::CHANNEL_DATA {
+                     None
+@@ -1666,9 +1663,6 @@ impl Session {
+                 let channel_num = map_err!(ChannelId::decode(r))?;
+                 let amount = map_err!(u32::decode(r))?;
+                 map_err!(ensure_end(r))?;
+-                if !self.common.is_established_channel(channel_num) {
+-                    return Ok(());
+-                }
+                 let mut new_size = 0;
+                 if let Some(ref mut enc) = self.common.encrypted {
+                     let channel = enc
+@@ -1749,11 +1743,7 @@ impl Session {
+                 {
+                     channel.wants_reply = wants_reply != 0;
+                 }
+-                if !self.common.is_established_channel(channel_num) {
+-                    // Request for a channel that was never opened (or whose open
+-                    // was denied): drop it without invoking any handler callback.
+-                    return Ok(());
+-                }
++                let _ = channel_num;
+                 if !self.common.is_session_channel(channel_num) {
+                     // RFC 4254 section 6 defines every request below for session channels only
+                     debug!("rejecting {req_type} request on non-session channel {channel_num:?}");

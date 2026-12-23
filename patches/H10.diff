@@ -1,0 +1,26 @@
+diff --git a/russh/src/parsing.rs b/russh/src/parsing.rs
+index 2bd8a48..b38f295 100644
+--- a/russh/src/parsing.rs
++++ b/russh/src/parsing.rs
+@@ -35,10 +35,6 @@ impl OpenChannelMessage {
+         let sender = map_err!(u32::decode(r))?;
+         let window = map_err!(u32::decode(r))?;
+         let maxpacket = map_err!(u32::decode(r))?;
+-        // A zero max packet size can never be satisfied, so writes would stall forever.
+-        if maxpacket == 0 {
+-            return Err(crate::Error::Inconsistent);
+-        }
+ 
+         let typ = match typ.as_str() {
+             "session" => {
+@@ -192,10 +188,6 @@ impl ChannelOpenConfirmation {
+         let sender_channel = u32::decode(r)?;
+         let initial_window_size = u32::decode(r)?;
+         let maximum_packet_size = u32::decode(r)?;
+-        // See OpenChannelMessage::parse.
+-        if maximum_packet_size == 0 {
+-            return Err(crate::Error::Inconsistent);
+-        }
+ 
+         Ok(Self {
+             recipient_channel,

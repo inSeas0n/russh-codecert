@@ -1,0 +1,33 @@
+diff --git a/russh/src/negotiation.rs b/russh/src/negotiation.rs
+index 0186f37..f0bb7de 100644
+--- a/russh/src/negotiation.rs
++++ b/russh/src/negotiation.rs
+@@ -441,11 +441,6 @@ pub(crate) trait Select {
+         let select_mac = |list: &[String], cipher| {
+             let need_mac = CIPHERS.get(&cipher).map(|x| x.needs_mac()).unwrap_or(false);
+             match Self::select(&pref.mac, list, AlgorithmKind::Mac) {
+-                Ok((_, m)) if need_mac && m == mac::NONE => Err(Error::NoCommonAlgo {
+-                    kind: AlgorithmKind::Mac,
+-                    ours: pref.mac.iter().map(|x| x.as_ref().to_owned()).collect(),
+-                    theirs: list.to_vec(),
+-                }),
+                 Ok((_, m)) => Ok(m),
+                 Err(_) if !need_mac => Ok(mac::NONE),
+                 Err(e) => Err(e),
+diff --git a/russh/src/cipher/mod.rs b/russh/src/cipher/mod.rs
+index 17a0318..b23bf6d 100644
+--- a/russh/src/cipher/mod.rs
++++ b/russh/src/cipher/mod.rs
+@@ -362,11 +362,7 @@ pub(crate) async fn read<R: AsyncRead + Unpin>(
+             // slice. Reject it as a protocol error instead. The tag counts:
+             // with an EtM MAC and 8-byte blocks (3des-cbc), packet_length can
+             // be 8, and the probe also reads the start of the tag.
+-            if len + PACKET_LENGTH_LEN + cipher.tag_len()
+-                < cipher.packet_length_to_read_for_block_length()
+-            {
+-                return Err(Error::PacketSize(len));
+-            }
++            let _ = PACKET_LENGTH_LEN;
+ 
+             buffer.len = len + cipher.tag_len();
+             trace!("reading, clear len = {:?}", buffer.len);

@@ -1,0 +1,40 @@
+{
+  "schema_version": "russh-live-audit-v1",
+  "upstream_repo": "https://github.com/Eugeny/russh",
+  "upstream_tag": "v0.67.1",
+  "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+  "upstream_checkout_present": true,
+  "pinned_files_count": 20,
+  "pin_mismatches": [],
+  "surface_checks_passed": 15,
+  "surface_checks_total": 15,
+  "surface_checks": {
+    "H01": true,
+    "H02_lock": true,
+    "H02_sign": true,
+    "H03": true,
+    "H04": true,
+    "H05_mac": true,
+    "H05_probe": true,
+    "H06": true,
+    "H07": true,
+    "H08_c25519": true,
+    "H08_hybrid": true,
+    "H09": true,
+    "H10": true,
+    "H11": true,
+    "H12": true
+  },
+  "reintro_gate": {
+    "present": true,
+    "verdict": "PASS_ALL_BUGS_CAUGHT",
+    "live_repo_unchanged": true,
+    "passed_cases": 12,
+    "total_cases": 12
+  },
+  "ghsa_patched_verified": true,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "ok": true
+}

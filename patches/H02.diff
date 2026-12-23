@@ -1,0 +1,52 @@
+diff --git a/russh/src/keys/agent/server.rs b/russh/src/keys/agent/server.rs
+index 08dc9c5..a6d5bf9 100644
+--- a/russh/src/keys/agent/server.rs
++++ b/russh/src/keys/agent/server.rs
+@@ -257,10 +257,8 @@ impl<S: AsyncRead + AsyncWrite + Send + Unpin + 'static, A: Agent + Send + Sync
+     fn lock<R: Reader>(&self, r: &mut Decoder<R>) -> Result<(), Error> {
+         let password = Bytes::decode(r)?;
+         let mut lock = self.lock.0.write().or(Err(Error::AgentFailure))?;
+-        // Two LOCK requests can both pass `confirm_request`. The second must
+-        // not append to the stored password
+         // An empty password would leave the agent unlocked
+-        if !lock.is_empty() || password.is_empty() {
++        if password.is_empty() {
+             return Err(Error::AgentFailure);
+         }
+         lock.extend(&password);
+@@ -361,24 +359,21 @@ impl<S: AsyncRead + AsyncWrite + Send + Unpin + 'static, A: Agent + Send + Sync
+             if !ok {
+                 return Ok((agent, false));
+             }
++            self.keys.purge_expired();
++            let locked = self.lock.0.read().map(|p| !p.is_empty()).unwrap_or(true);
++            let present = self
++                .keys
++                .0
++                .read()
++                .map(|k| k.contains_key(&blob))
++                .unwrap_or(false);
++            if locked || !present {
++                return Ok((agent, false));
++            }
+             agent
+         } else {
+             agent
+         };
+-        // The agent may have been locked, or the key removed or expired,
+-        // while `confirm_request` or `confirm` was pending. Nothing may await
+-        // between this check and the signature
+-        self.keys.purge_expired();
+-        let locked = self.lock.0.read().map(|p| !p.is_empty()).unwrap_or(true);
+-        let present = self
+-            .keys
+-            .0
+-            .read()
+-            .map(|k| k.contains_key(&blob))
+-            .unwrap_or(false);
+-        if locked || !present {
+-            return Ok((agent, false));
+-        }
+         writebuf.push(msg::SIGN_RESPONSE);
+         let data = Bytes::decode(r)?;
+         let flags = u32::decode(r)?;

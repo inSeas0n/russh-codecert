@@ -1,0 +1,173 @@
+{
+  "schema_version": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "spec_path": "artifacts/cve_reintro_spec.json",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "gpu_vram_mib": 0,
+  "cases": [
+    {
+      "case_id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H01_AGENT_CONFIRM_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H01_AGENT_CONFIRM_BYPASS']"
+    },
+    {
+      "case_id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H02_AGENT_LOCK_RACE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H02_AGENT_LOCK_RACE']"
+    },
+    {
+      "case_id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H03_AGENT_CONSTRAINT_UNBOUNDED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H03_AGENT_CONSTRAINT_UNBOUNDED']"
+    },
+    {
+      "case_id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H04_AGENT_LIFETIME_EXPIRY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H04_AGENT_LIFETIME_EXPIRY']"
+    },
+    {
+      "case_id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H05_CIPHER_MAC_NONE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H05_CIPHER_MAC_NONE']"
+    },
+    {
+      "case_id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H06_PAGEANT_OVERSIZED_FRAME"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H06_PAGEANT_OVERSIZED_FRAME']"
+    },
+    {
+      "case_id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H07_PAGEANT_MMAP_OOB_READ"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H07_PAGEANT_MMAP_OOB_READ']"
+    },
+    {
+      "case_id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H08_CURVE25519_LOW_ORDER_KEX"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H08_CURVE25519_LOW_ORDER_KEX']"
+    },
+    {
+      "case_id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H09_UNEXPECTED_CHANNEL_CALLBACKS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H09_UNEXPECTED_CHANNEL_CALLBACKS']"
+    },
+    {
+      "case_id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H10_ZERO_MAX_PACKET_SIZE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H10_ZERO_MAX_PACKET_SIZE']"
+    },
+    {
+      "case_id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H11_PTY_MODES_PANIC"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H11_PTY_MODES_PANIC']"
+    },
+    {
+      "case_id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 101,
+      "matched_tokens": [
+        "WITNESS_H12_NON_PENDING_OPEN_REPLY"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=101 and matched witness token(s): ['WITNESS_H12_NON_PENDING_OPEN_REPLY']"
+    }
+  ]
+}

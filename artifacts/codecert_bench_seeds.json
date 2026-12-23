@@ -1,0 +1,96 @@
+{
+  "schema_version": "codecert-bench-seeds-v1",
+  "project": "RusshCodeCert",
+  "upstream_repo": "https://github.com/Eugeny/russh",
+  "upstream_tag": "v0.67.1",
+  "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+  "core_cve_overlap_count": 0,
+  "core_file_overlap_count": 0,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-rust-s1-russh-proxycommand-single-pass",
+      "slot": "S1",
+      "advisory_id": "RUSSH-HARDENING-2026-50E375EA",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/Eugeny/russh",
+      "upstream_tag": "v0.67.1",
+      "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+      "fix_commit": "50e375eac797cee1f75d4812eddaf43eff5d7682",
+      "fixed_date": "2026-12-22",
+      "language": "rust",
+      "target_files": [
+        "russh-config/src/lib.rs"
+      ],
+      "target_symbols": [
+        "expand_tokens",
+        "proxy_command_argv",
+        "safe_token_value"
+      ],
+      "summary": "Expand ssh_config(5) ProxyCommand percent tokens in a single pass so expanded user/hostname values containing %h or %% are never re-expanded."
+    },
+    {
+      "seed_id": "seed-rust-s2-russh-proxycommand-host-splice",
+      "slot": "S2",
+      "advisory_id": "RUSSH-HARDENING-2026-1FEAB697",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/Eugeny/russh",
+      "upstream_tag": "v0.67.1",
+      "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+      "fix_commit": "1feab6976c11cbfff9aa607a1fd6434888c32fe3",
+      "fixed_date": "2026-11-21",
+      "language": "rust",
+      "target_files": [
+        "russh-config/src/lib.rs"
+      ],
+      "target_symbols": [
+        "proxy_command_argv",
+        "safe_token_value",
+        "stream"
+      ],
+      "summary": "Reject unsafe option-prefixed or shell-metacharacter hostnames and usernames before ProxyCommand argument expansion."
+    },
+    {
+      "seed_id": "seed-rust-s3-russh-zlib-stream-end",
+      "slot": "S3",
+      "advisory_id": "RUSSH-HARDENING-2026-53A05D2C",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/Eugeny/russh",
+      "upstream_tag": "v0.67.1",
+      "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+      "fix_commit": "53a05d2cc30609ca40788b8fc9b592f664735316",
+      "fixed_date": "2026-12-16",
+      "language": "rust",
+      "target_files": [
+        "russh/src/compression.rs",
+        "russh/src/client/mod.rs",
+        "russh/src/server/session.rs"
+      ],
+      "target_symbols": [
+        "decompress",
+        "Status::StreamEnd"
+      ],
+      "summary": "Reject flate2::Status::StreamEnd inside an SSH compressed packet with Error::Inconsistent instead of silently truncating subsequent packets (#855)."
+    },
+    {
+      "seed_id": "seed-rust-s4-russh-preauth-rekey",
+      "slot": "S4",
+      "advisory_id": "RUSSH-HARDENING-2026-73018B5D",
+      "ghsa_id": null,
+      "upstream_repo": "https://github.com/Eugeny/russh",
+      "upstream_tag": "v0.67.1",
+      "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+      "fix_commit": "73018b5d8d8779ea3df17bc605317570512356d0",
+      "fixed_date": "2026-12-22",
+      "language": "rust",
+      "target_files": [
+        "russh/src/server/mod.rs"
+      ],
+      "target_symbols": [
+        "reply",
+        "begin_rekey"
+      ],
+      "summary": "Answer pre-authentication SSH_MSG_KEXINIT re-key requests with SSH_MSG_UNIMPLEMENTED and permit server re-keying only after authentication (#879)."
+    }
+  ]
+}

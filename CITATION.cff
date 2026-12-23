@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use RusshCodeCert or its BugInjection disproof and safe Rust parity suite, please cite it as below."
+type: software
+title: "RusshCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for Eugeny/russh (v0.67.1)"
+version: "1.0.0"
+date-released: "2026-12-23"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/russh-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "russh"
+  - "SSH-2"
+  - "Rust"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ML-KEM"
+  - "X25519"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting Eugeny/russh tag v0.67.1 (commit
+  44cdd087752f990b02e32ed6558c39050d3bc715, Apache-2.0) across twelve historical Rust advisories
+  and security fixes (H01-H12) spanning Agent Sign Isolation, Wire/KEX/Cipher Bounds, and
+  Session/Channel Limits. Consumes verbatim vendored ConstellationCore v1.5.0 across 7 pillars
+  (WireJson, ByteSec, Protocol, CryptoPrim, MemLayout, CertComb, Consensus; 39 refs), proving 153
+  audited project-owned public theorems (149 zero-axiom [], 4 [propext], 0 Classical.choice,
+  0 Quot.sound) plus 254 vendored canon theorems (407 public theorems total), 41 anonymous
+  Challenge.lean mirrors with 49 #guard_msgs axiom pins replayed across 5/5 independent Lean 4
+  kernels, 12/12 lowercase failing negative controls, 112/112 live #![forbid(unsafe_code)] Rust
+  differential parity vectors (r = 1.0, 0 unsafe, PASS_EXACT_PARITY), 12/12 isolated TempDir
+  CVE-reintroduction kills (live_repo_unchanged = true, W3 r = 1.0), and an Anti-Goodhart
+  Dual-TCB Tier-1 specification boundary of 1.3940% (102 / 7,317 project-owned LOC; 0.8927%
+  across 11,426 full-repo LOC including 4,109 LOC vendored canon). Independent personal research
+  by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed
+  by, or sponsored by the Eugeny/russh maintainers or contributors, Google LLC, Google DeepMind,
+  Alphabet Inc., or Springer Nature / Nature Portfolio.

@@ -1,0 +1,54 @@
+diff --git a/russh/src/kex/curve25519.rs b/russh/src/kex/curve25519.rs
+index e8de51c..0d2144d 100644
+--- a/russh/src/kex/curve25519.rs
++++ b/russh/src/kex/curve25519.rs
+@@ -81,11 +81,6 @@ impl KexAlgorithmImplementor for Curve25519Kex {
+             .server_ephemeral
+             .extend_from_slice(&server_pubkey.0);
+         let shared = client_pubkey.mul_clamped(server_secret);
+-        if shared.0 == [0u8; 32] {
+-            // Non-contributory: the client sent a low-order point.
+-            debug!("client sent a low-order curve25519 pubkey");
+-            return Err(crate::Error::Kex);
+-        }
+         self.shared_secret = Some(shared);
+         Ok(())
+     }
+@@ -118,11 +113,6 @@ impl KexAlgorithmImplementor for Curve25519Kex {
+         let mut remote_pubkey = MontgomeryPoint([0; 32]);
+         remote_pubkey.0.clone_from_slice(remote_pubkey_);
+         let shared = remote_pubkey.mul_clamped(local_secret);
+-        if shared.0 == [0u8; 32] {
+-            // Non-contributory: the server sent a low-order point.
+-            debug!("server sent a low-order curve25519 pubkey");
+-            return Err(crate::Error::Kex);
+-        }
+         self.shared_secret = Some(shared);
+         Ok(())
+     }
+diff --git a/russh/src/kex/hybrid_mlkem.rs b/russh/src/kex/hybrid_mlkem.rs
+index 71bf1c0..f9f2bdc 100644
+--- a/russh/src/kex/hybrid_mlkem.rs
++++ b/russh/src/kex/hybrid_mlkem.rs
+@@ -100,10 +100,6 @@ impl KexAlgorithmImplementor for MlKem768X25519Kex {
+         let s_pk1 = MontgomeryPoint::mul_base_clamped(*s_secret);
+ 
+         let k_cl = Zeroizing::new(c_pk1.mul_clamped(*s_secret).0);
+-        if *k_cl == [0u8; 32] {
+-            debug!("client sent a low-order curve25519 pubkey");
+-            return Err(Error::Kex);
+-        }
+ 
+         exchange.server_ephemeral.clear();
+         exchange
+@@ -161,10 +157,6 @@ impl KexAlgorithmImplementor for MlKem768X25519Kex {
+ 
+         let x25519_secret = self.x25519_secret.take().ok_or(Error::KexInit)?;
+         let k_cl = Zeroizing::new(s_pk1.mul_clamped(*x25519_secret).0);
+-        if *k_cl == [0u8; 32] {
+-            debug!("server sent a low-order curve25519 pubkey");
+-            return Err(Error::Kex);
+-        }
+ 
+         self.set_k(k_pq_shared_secret.as_slice(), k_cl.as_slice());
+ 

@@ -1,0 +1,105 @@
+name: RusshCodeCert Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CUDA_VISIBLE_DEVICES: "-1"
+  HIPPO_TELEMETRY: "0"
+  CONNECTOME_DISABLE_LEDGER: "1"
+  ELAN_NO_UPDATE: "1"
+  PYTHONUTF8: "1"
+
+jobs:
+  hygiene-and-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify LF line endings, zero BOM, and SHA256SUMS.txt integrity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import subprocess, sys
+          files = subprocess.check_output(["git", "ls-files"]).decode("utf-8").splitlines()
+          bad_crlf, bad_bom = [], []
+          for rel in files:
+              raw = open(rel, "rb").read()
+              if raw.startswith(b"\xef\xbb\xbf"):
+                  bad_bom.append(rel)
+              if b"\r\n" in raw:
+                  bad_crlf.append(rel)
+          if bad_bom or bad_crlf:
+              print("BOM:", bad_bom, "CRLF:", bad_crlf)
+              sys.exit(1)
+          print(f"LF/no-BOM verified across {len(files)} tracked files.")
+          PY
+          if [ -f SHA256SUMS.txt ]; then
+            sha256sum -c SHA256SUMS.txt
+          fi
+
+      - name: Install elan and Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --quiet pytest ruff
+
+      - name: Build Pure-Init Lean 4.37.0 tower, VerifyAxioms, EmitGoldenVectors & 12/12 neg/ rejections
+        run: |
+          set -euo pipefail
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          .lake/build/bin/emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f"; then
+              echo "Negative control $f unexpectedly passed!"
+              exit 1
+            fi
+          done
+
+      - name: Run Dual-TCB self-test, verify_all --strict, ruff & pytest
+        run: |
+          set -euo pipefail
+          python3 scripts/trust_audit.py boundary --repo . --self-test --pretty
+          python3 scripts/verify_all.py --repo . --skip-lake-build --strict
+          ruff check scripts/ tests/
+          python3 -m pytest tests/ -v -p no:cacheprovider
+
+  rust-parity-and-cve-reintro:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Shallow-clone pinned Eugeny/russh v0.67.1 and fetch locked Cargo deps
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          New-Item -ItemType Directory -Force -Path third_party | Out-Null
+          git clone --depth 1 --branch v0.67.1 https://github.com/Eugeny/russh.git third_party/russh
+          $sha = (git -C third_party/russh rev-parse HEAD).Trim()
+          if ($sha -ne '44cdd087752f990b02e32ed6558c39050d3bc715') {
+            throw "Unexpected russh HEAD: $sha"
+          }
+          cargo fetch --locked --manifest-path harness/Cargo.toml
+          cargo fetch --locked --manifest-path third_party/russh/Cargo.toml
+
+      - name: Run 112/112 live safe-Rust parity, 12/12 clean witnesses & 12/12 isolated TempDir CVE-reintro
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          cargo test --offline --locked --manifest-path harness/Cargo.toml --test golden_vectors_parity -- --nocapture
+          cargo test --offline --locked --manifest-path harness/Cargo.toml --test bug_injection_witnesses -- --test-threads=1 --nocapture
+          python scripts/run_cve_reintro.py --repo . --pretty

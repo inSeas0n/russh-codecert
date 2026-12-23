@@ -1,0 +1,105 @@
+{
+  "schema_version": "russh-rust-parity-v1",
+  "project": "RusshCodeCert",
+  "upstream_repo": "https://github.com/Eugeny/russh",
+  "upstream_tag": "v0.67.1",
+  "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+  "golden_vectors_sha256": "cf371c24cdd0a4d5268b4b1f1349b1b7fc6010eb4c03d5095e30ea1b18bd0c3d",
+  "total_vectors": 112,
+  "expected_accept": 52,
+  "expected_reject": 60,
+  "matched_vectors": 112,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "w3_reintro_pearson_r": 1.0,
+  "clean_witness_tests_passed": 12,
+  "clean_witness_tests_total": 12,
+  "harness_forbid_unsafe": true,
+  "harness_unsafe_count": 0,
+  "crypto_backend": "ring (pure-Rust, zero CMake/aws-lc-sys)",
+  "zero_day_embargo_triggered": false,
+  "verdict": "PASS_EXACT_PARITY",
+  "mismatches": [],
+  "per_case": {
+    "H01": {
+      "total": 8,
+      "accept": 3,
+      "reject": 5
+    },
+    "H02": {
+      "total": 10,
+      "accept": 2,
+      "reject": 8
+    },
+    "H03": {
+      "total": 10,
+      "accept": 6,
+      "reject": 4
+    },
+    "H04": {
+      "total": 8,
+      "accept": 4,
+      "reject": 4
+    },
+    "H05": {
+      "total": 12,
+      "accept": 6,
+      "reject": 6
+    },
+    "H06": {
+      "total": 10,
+      "accept": 5,
+      "reject": 5
+    },
+    "H07": {
+      "total": 10,
+      "accept": 5,
+      "reject": 5
+    },
+    "H08": {
+      "total": 10,
+      "accept": 4,
+      "reject": 6
+    },
+    "H09": {
+      "total": 10,
+      "accept": 5,
+      "reject": 5
+    },
+    "H10": {
+      "total": 8,
+      "accept": 6,
+      "reject": 2
+    },
+    "H11": {
+      "total": 8,
+      "accept": 4,
+      "reject": 4
+    },
+    "H12": {
+      "total": 8,
+      "accept": 2,
+      "reject": 6
+    }
+  },
+  "boundary_tiers": {
+    "direct_public_crate_api": [
+      "H01",
+      "H02",
+      "H03",
+      "H04",
+      "H06",
+      "H08",
+      "H09",
+      "H10",
+      "H11",
+      "H12"
+    ],
+    "hybrid_public_plus_build_rs_extract": [
+      "H05"
+    ],
+    "verbatim_build_rs_extract": [
+      "H07"
+    ]
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "schema_version": "russh-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/Eugeny/russh",
+  "upstream_tag": "v0.67.1",
+  "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+  "language": "rust",
+  "compiler": "rustc 1.100.1 / cargo --offline --locked (ring pure-Rust backend, #![forbid(unsafe_code)] harness)",
+  "patch_cwd": "third_party/russh",
+  "verifier_cwd": ".",
+  "timeout_sec": 240,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "target",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-116794",
+      "ghsa_id": "GHSA-vp5q-ff62-jwqv",
+      "target_file": "russh/src/keys/agent/server.rs",
+      "target_files": [
+        "russh/src/keys/agent/server.rs"
+      ],
+      "description": "Revert Agent::confirm enforcement on constrained signing requests in russh/src/keys/agent/server.rs.",
+      "patch": "patches/H01.diff",
+      "patch_sha256": "fba0c01623c72a6eda2c46652d7629aa58d38f2e3c9acf910a8e474ca772d254",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H01_AGENT_CONFIRM_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H01_AGENT_CONFIRM_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-128088",
+      "ghsa_id": "GHSA-736f-c93q-9fwx",
+      "target_file": "russh/src/keys/agent/server.rs",
+      "target_files": [
+        "russh/src/keys/agent/server.rs"
+      ],
+      "description": "Revert post-await agent lock re-check in try_sign and double-lock password-append guard in lock (russh/src/keys/agent/server.rs).",
+      "patch": "patches/H02.diff",
+      "patch_sha256": "cd9bf545771c9b9bef4fb4d28763d4f2325da3be31e52376cdf0b39356313946",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H02_AGENT_LOCK_RACE",
+      "expected_tokens": [
+        "WITNESS_H02_AGENT_LOCK_RACE"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-116696",
+      "ghsa_id": "GHSA-9wfm-jcj8-jfv9",
+      "target_file": "russh/src/keys/agent/server.rs",
+      "target_files": [
+        "russh/src/keys/agent/server.rs"
+      ],
+      "description": "Revert Constraint::Confirm deduplication in add_key against unbounded constraint allocation (russh/src/keys/agent/server.rs).",
+      "patch": "patches/H03.diff",
+      "patch_sha256": "ef5d794edde0b237ad840f901264438366e037766511ac4073f2f0e91b3f1d89",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H03_AGENT_CONSTRAINT_UNBOUNDED",
+      "expected_tokens": [
+        "WITNESS_H03_AGENT_CONSTRAINT_UNBOUNDED"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "RUSSH-FIX-753D239F",
+      "ghsa_id": null,
+      "target_file": "russh/src/keys/agent/server.rs",
+      "target_files": [
+        "russh/src/keys/agent/server.rs"
+      ],
+      "description": "Revert synchronous KeyStore::purge_expired lifetime/expiry enforcement in russh/src/keys/agent/server.rs.",
+      "patch": "patches/H04.diff",
+      "patch_sha256": "44afa37bb64cc3bb994f132e68faa43a70c02ccaf57a9899ba6a0b5a59b7cd7a",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H04_AGENT_LIFETIME_EXPIRY",
+      "expected_tokens": [
+        "WITNESS_H04_AGENT_LIFETIME_EXPIRY"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-102822",
+      "ghsa_id": "GHSA-p8qx-h547-fjw9",
+      "target_file": "russh/src/negotiation.rs",
+      "target_files": [
+        "russh/src/negotiation.rs",
+        "russh/src/cipher/mod.rs"
+      ],
+      "description": "Revert MAC-requiring cipher mac=none refusal (negotiation.rs) and packet probe length floor (cipher/mod.rs).",
+      "patch": "patches/H05.diff",
+      "patch_sha256": "403e0d911df79fe535618212f5215a33838205b8117e31bb947ac10dac602b05",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H05.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H05_CIPHER_MAC_NONE",
+      "expected_tokens": [
+        "WITNESS_H05_CIPHER_MAC_NONE"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-116775",
+      "ghsa_id": "GHSA-662x-8wvj-2276",
+      "target_file": "pageant/src/wmmessage.rs",
+      "target_files": [
+        "pageant/src/wmmessage.rs"
+      ],
+      "description": "Revert 4-byte BE32 length cap (_AGENT_MAX_MSGLEN = 8192) in PageantStream (pageant/src/wmmessage.rs).",
+      "patch": "patches/H06.diff",
+      "patch_sha256": "fcaa3f82550a896d3b60b53308774278e30b2135b8711640cc2f437536ba052f",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H06.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H06_PAGEANT_OVERSIZED_FRAME",
+      "expected_tokens": [
+        "WITNESS_H06_PAGEANT_OVERSIZED_FRAME"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-102820",
+      "ghsa_id": "GHSA-g4mp-vgx3-xrvm",
+      "target_file": "pageant/src/wmmessage.rs",
+      "target_files": [
+        "pageant/src/wmmessage.rs"
+      ],
+      "description": "Revert checked_add/bounds check in pageant MemoryMap::read (pageant/src/wmmessage.rs).",
+      "patch": "patches/H07.diff",
+      "patch_sha256": "9e5d4988f0496a9e68e23c3e884858c08c147117d1829943519d35db7c7b5ce6",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H07.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H07_PAGEANT_MMAP_OOB_READ",
+      "expected_tokens": [
+        "WITNESS_H07_PAGEANT_MMAP_OOB_READ"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-102824",
+      "ghsa_id": "GHSA-w3jg-pjxf-73p4",
+      "target_file": "russh/src/kex/curve25519.rs",
+      "target_files": [
+        "russh/src/kex/curve25519.rs",
+        "russh/src/kex/hybrid_mlkem.rs"
+      ],
+      "description": "Revert all-zero low-order X25519 shared-secret rejection in curve25519.rs and hybrid_mlkem.rs.",
+      "patch": "patches/H08.diff",
+      "patch_sha256": "a884f10869390a04c4f9691215cd7fa0fdfa0e10624d3e8d77c98982deac41ab",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H08.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H08_CURVE25519_LOW_ORDER_KEX",
+      "expected_tokens": [
+        "WITNESS_H08_CURVE25519_LOW_ORDER_KEX"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-102823",
+      "ghsa_id": "GHSA-47hw-gvq5-r2gm",
+      "target_file": "russh/src/client/encrypted.rs",
+      "target_files": [
+        "russh/src/client/encrypted.rs",
+        "russh/src/server/encrypted.rs",
+        "russh/src/session.rs"
+      ],
+      "description": "Revert is_established_channel guards preventing callbacks on unknown/unconfirmed channel IDs.",
+      "patch": "patches/H09.diff",
+      "patch_sha256": "c4349a23ff3ed4ef9da8f9c2e668bc76dba48f9e00e617480469215636512b94",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H09.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H09_UNEXPECTED_CHANNEL_CALLBACKS",
+      "expected_tokens": [
+        "WITNESS_H09_UNEXPECTED_CHANNEL_CALLBACKS"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-116774",
+      "ghsa_id": "GHSA-fw5c-8223-6h42",
+      "target_file": "russh/src/parsing.rs",
+      "target_files": [
+        "russh/src/parsing.rs",
+        "russh/src/client/encrypted.rs",
+        "russh/src/server/encrypted.rs"
+      ],
+      "description": "Revert zero maximum_packet_size rejection in OpenChannelMessage::parse and ChannelOpenConfirmation::parse (parsing.rs).",
+      "patch": "patches/H10.diff",
+      "patch_sha256": "24f5045dbfba16561384d8e034aea4d9153eb78c5733ab1410e2d49087024d8c",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H10.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H10_ZERO_MAX_PACKET_SIZE",
+      "expected_tokens": [
+        "WITNESS_H10_ZERO_MAX_PACKET_SIZE"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-73489",
+      "ghsa_id": "GHSA-cqjc-rmpq-xprq",
+      "target_file": "russh/src/server/encrypted.rs",
+      "target_files": [
+        "russh/src/server/encrypted.rs"
+      ],
+      "description": "Revert pty-req >130 terminal-modes capacity cap preventing post-auth slice-OOB panic (russh/src/server/encrypted.rs).",
+      "patch": "patches/H11.diff",
+      "patch_sha256": "0c709e766e899ca71cf313ec64c52b7e47fae475555ae63a570cfed2dbc651c2",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H11.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H11_PTY_MODES_PANIC",
+      "expected_tokens": [
+        "WITNESS_H11_PTY_MODES_PANIC"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "RUSSH-FIX-0E033C01",
+      "ghsa_id": null,
+      "target_file": "russh/src/client/encrypted.rs",
+      "target_files": [
+        "russh/src/client/encrypted.rs",
+        "russh/src/server/encrypted.rs",
+        "russh/src/session.rs"
+      ],
+      "description": "Revert is_pending_channel_open guards on CHANNEL_OPEN_CONFIRMATION and CHANNEL_OPEN_FAILURE.",
+      "patch": "patches/H12.diff",
+      "patch_sha256": "424ce37e89ec6286215d99193477149af19825d8552f9deb7ad7095a01bff63a",
+      "patch_cwd": "third_party/russh",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "RusshCodeCert.BugInjection.Historical.H12.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H12_NON_PENDING_OPEN_REPLY",
+      "expected_tokens": [
+        "WITNESS_H12_NON_PENDING_OPEN_REPLY"
+      ]
+    }
+  ]
+}

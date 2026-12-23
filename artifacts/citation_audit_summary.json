@@ -1,0 +1,59 @@
+{
+  "schema_version": "russh-citation-audit-summary-v1",
+  "ok": true,
+  "manuscript": "docs/REPORT.md",
+  "tool": "citation-checker (CrossRef + OpenAlex + Gemini 4 Neon xHigh)",
+  "total_references": 6,
+  "verified_count": 6,
+  "correct_count": 6,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "needs_web_search": 0,
+  "all_correct": true,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    },
+    {
+      "ref_id": "ref-2",
+      "title": "The Secure Shell (SSH) Transport Layer Protocol",
+      "doi": "10.17487/rfc4253",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    },
+    {
+      "ref_id": "ref-3",
+      "title": "The Secure Shell (SSH) Authentication Protocol",
+      "doi": "10.17487/rfc4252",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    },
+    {
+      "ref_id": "ref-4",
+      "title": "The Secure Shell (SSH) Connection Protocol",
+      "doi": "10.17487/rfc4254",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    },
+    {
+      "ref_id": "ref-5",
+      "title": "Elliptic Curves for Security",
+      "doi": "10.17487/rfc7748",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    },
+    {
+      "ref_id": "ref-6",
+      "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "doi": "10.6028/nist.fips.203",
+      "status": "CORRECT",
+      "matched_source": "openalex"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[package]
+name = "russh-codecert-harness"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+byteorder = "1.4"
+bytes = "1.7"
+curve25519-dalek = "5"
+futures = "0.3"
+hex-literal = "1"
+ml-kem = { version = "0.3", features = ["zeroize"] }
+pageant = { path = "../third_party/russh/pageant" }
+rand = "0.10"
+russh = { path = "../third_party/russh/russh", default-features = false, features = ["ring", "cipher-aes-ctr", "cipher-aes-cbc", "cipher-aes-gcm", "kex-mlkem", "flate2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ssh-encoding = { version = "0.4.1", features = ["bytes"] }
+ssh-key = { version = "0.7", features = ["ed25519"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "net", "io-util", "sync"] }
+tokio-stream = "0.1"
+
+[[test]]
+name = "golden_vectors_parity"
+path = "golden_vectors_parity.rs"
+
+[[test]]
+name = "bug_injection_witnesses"
+path = "tests/bug_injection_witnesses.rs"
