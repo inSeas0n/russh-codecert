@@ -19,6 +19,8 @@
 [![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-1.3940%25-C5221F)](docs/TRUSTED_BASE.md)
 [![License](https://img.shields.io/badge/License-MIT%20%7C%20CC0%20%7C%20CC--BY--4.0-465366)](LICENSE)
 
+**Zenodo DOI:** [`10.5281/zenodo.25631993`](https://doi.org/10.5281/zenodo.25631993) (Concept [`25631992`](https://doi.org/10.5281/zenodo.25631992)).
+
 Pure-`Init` Lean `4.37.0` (`0` Mathlib, `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`)
 real-code formal verification and non-vacuity disproof suite targeting **`Eugeny/russh`**
 pinned read-only at release tag **`v0.67.1`** (`44cdd087752f990b02e32ed6558c39050d3bc715`,
