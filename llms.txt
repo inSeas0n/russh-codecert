@@ -1,4 +1,5 @@
 # RusshCodeCert — Pure-Init Lean 4.37.0 & Safe Rust Verification of Eugeny/russh (v0.67.1)
+> DOI (`v1.0.1`): 10.5281/zenodo.25647563 (Concept 25631992)
 > Real-code formal verification and 12/12 historical CVE BugInjection campaign targeting Eugeny/russh tag v0.67.1 (44cdd087752f990b02e32ed6558c39050d3bc715, Apache-2.0), consuming verbatim ConstellationCore v1.5.0 (7 pillars: WireJson, ByteSec, Protocol, CryptoPrim, MemLayout, CertComb, Consensus; 39 refs).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Eugeny/russh maintainers, Google/DeepMind/Alphabet, or Springer Nature.
 
