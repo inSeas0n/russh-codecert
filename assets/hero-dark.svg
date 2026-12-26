@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="RusshCodeCert v1.0.0: Pure-Init Lean 4.37.0 and Safe Rust Real-Code Formal Verification Suite for Eugeny/russh v0.67.1">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-label="RusshCodeCert v1.0.1: Pure-Init Lean 4.37.0 and Safe Rust Real-Code Formal Verification Suite for Eugeny/russh v0.67.1">
   <defs>
     <linearGradient id="rsh-d-top" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#4DA3FF"/>
@@ -19,7 +19,7 @@
     <rect x="2" y="2" width="896" height="5" fill="url(#rsh-d-top)"/>
     <text x="32" y="47" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="31" font-weight="700" fill="#F1F5F9">RusshCodeCert</text>
     <rect x="284" y="24" width="76" height="26" rx="13" fill="#1A2B45" stroke="#2D4A73" stroke-width="1"/>
-    <text x="322" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#8AB4F8">v1.0.0</text>
+    <text x="322" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#8AB4F8">v1.0.1</text>
     <rect x="370" y="24" width="154" height="26" rx="13" fill="#2A1E45" stroke="#5B3A9E" stroke-width="1"/>
     <text x="447" y="42" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="13.5" font-weight="700" fill="#C4B5FD">Rust · SSH-2 · KEX</text>
     <rect x="534" y="24" width="88" height="26" rx="13" fill="#3B2A14" stroke="#785322" stroke-width="1"/>

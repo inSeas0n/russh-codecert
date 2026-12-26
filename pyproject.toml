@@ -1,6 +1,6 @@
 [project]
 name = "russh-codecert"
-version = "1.0.0"
+version = "1.0.1"
 description = "Pure-Init Lean 4.37.0 real-code formal verification of Eugeny/russh v0.67.1 with #![forbid(unsafe_code)] Rust parity and isolated CVE reintroduction."
 requires-python = ">=3.11"
 license = { text = "MIT" }

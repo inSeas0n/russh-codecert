@@ -332,8 +332,10 @@ def test_dual_tcb_boundary_self_test_and_doc_lock() -> None:
 
     st = run_hard_negative_self_tests()
     assert st["ok"] is True
-    assert st["passed_checks"] == 10
-    assert st["total_checks"] == 10
+    assert st["passed_checks"] == 12
+    assert st["total_checks"] == 12
+    assert st["checks"]["reject_lean_interpolated_sorry"] is True
+    assert st["checks"]["reject_python_ast_aliased_forbidden_calls"] is True
     assert st["checks"]["anti_goodhart_vendor_excluded"] is True
     assert st["checks"]["reject_unsafe_after_slash_star_string_literal"] is True
     assert st["checks"]["reject_commented_out_forbid_unsafe"] is True
@@ -373,6 +375,28 @@ def test_hf_export_and_harbor_seeds_zero_overlap() -> None:
     assert len(seeds["seeds"]) == 4
     assert seeds["core_cve_overlap_count"] == 0
     assert seeds["core_file_overlap_count"] == 0
+
+    # ESC-03 hard negative: latched embargo MUST write 0 rows and raise fail-closed
+    from scripts.emit_exports import emit_hf_export
+
+    with tempfile.TemporaryDirectory(prefix="russh_hf_embargo_") as td:
+        tmp_repo = Path(td)
+        (tmp_repo / "artifacts").mkdir(parents=True)
+        raised = False
+        try:
+            emit_hf_export(
+                tmp_repo,
+                live_audit={"auto_embargo_latched": True, "unpatched_defects_found": 1},
+            )
+        except RuntimeError as exc:
+            assert "EMBARGO_LATCHED" in str(exc)
+            raised = True
+        assert raised is True
+        latched_out = json.loads((tmp_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
+        assert latched_out["row_count"] == 0
+        assert latched_out["rows"] == []
+        assert latched_out["auto_embargo_latched"] is True
+        assert latched_out["embargo_status"] == "embargo_unpatched_or_missing"
 
     hf_cves = {r["advisory_id"] for r in hf["rows"]}
     hf_ghsas = {r["ghsa_id"] for r in hf["rows"] if r["ghsa_id"]}
@@ -521,7 +545,7 @@ def test_metadata_docs_ux_and_total_vectors_lock() -> None:
 
     assert "elapsed_sec" not in json.dumps(var)
     assert var["ok"] is True
-    assert cm["version"] == zn["version"] == "1.0.0"
+    assert cm["version"] == zn["version"] == "1.0.1"
     assert cm["datePublished"] == cm["dateModified"] == zn["publication_date"]
     assert f'version: "{cm["version"]}"' in cff
     assert f'date-released: "{cm["datePublished"]}"' in cff

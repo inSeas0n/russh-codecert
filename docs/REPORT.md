@@ -1,7 +1,7 @@
 # RusshCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for `Eugeny/russh` (`v0.67.1`)
 
 **Author:** Jordan D. Endres (Independent Researcher, Madison, WI · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X) · [`jordanendres.com`](https://jordanendres.com))  
-**Date:** `2026-12-23` · **Version:** `1.0.0` · **Target:** `Eugeny/russh` tag `v0.67.1` (commit `44cdd087752f990b02e32ed6558c39050d3bc715`, `Apache-2.0`)  
+**Date:** `2026-12-25` · **Version:** `1.0.1` · **Target:** `Eugeny/russh` tag `v0.67.1` (commit `44cdd087752f990b02e32ed6558c39050d3bc715`, `Apache-2.0`)  
 **Audit Status:** **`PASS_EXACT_PARITY` / `PASS_ALL_BUGS_CAUGHT` / `CLEAR_PUBLIC_PATCHED_UPSTREAM`** (`auto_embargo_latched = false`; `112/112` live safe-Rust parity, `12/12` isolated TempDir CVE-reintroduction kills; see [`SECURITY.md`](../SECURITY.md))
 
 ---
@@ -32,8 +32,8 @@ vendored canon theorems (**407** public theorems total). In `lean/Challenge.lean
 **112/112** exact differential parity (`agreement_rate = 1.0`, `pearson_r = 1.0`, `52` accept /
 `60` reject, `0` `unsafe`), **12/12 `PASS_BUG_CAUGHT`** in isolated `TemporaryDirectory()`
 CVE-reintroduction runs (`live_repo_unchanged = true`, `W3 r = 1.0`), and an Anti-Goodhart Dual-TCB
-Tier-1 boundary of **1.3940%** (`102 / 7,317` project-owned code LOC `<= 5.00%`, strictly excluding
-`4,109` LOC of vendored canon; `11,426` full-repo LOC, full-repo ratio `0.8927%`).
+Tier-1 boundary of **1.3728%** (`102 / 7,430` project-owned code LOC `<= 5.00%`, strictly excluding
+`4,109` LOC of vendored canon; `11,539` full-repo LOC, full-repo ratio `0.8840%`).
 
 ---
 
@@ -182,16 +182,16 @@ Post-freeze Dual-TCB auditing (`scripts/trust_audit.py boundary --repo . --self-
 `62` code files; full breakdown and `+70`-LOC `rc trust-audit boundary` reconciliation in
 [`docs/TRUSTED_BASE.md`](TRUSTED_BASE.md)) establishes:
 
-- **Stratum 1 — Tier-1 Security Spec (`SecuritySpec.lean`):** **`102`** LOC (**`1.3940%`** of `7,317`
+- **Stratum 1 — Tier-1 Security Spec (`SecuritySpec.lean`):** **`102`** LOC (**`1.3728%`** of `7,430`
   project-owned LOC `<= 5.00%`; `0` Lean holes, `0` Rust `unsafe`, `0` Python forbidden calls).
-- **Stratum 2 — Tier-2 Executable Models (`4` files):** **`334`** LOC (`4.5647%`; combined Tier-1 +
-  Tier-2 manual audit surface = `436 / 7,317 = 5.9587%`).
-- **Stratum 3 — Disjoint Lean Proofs (`45` files):** **`2,418`** LOC (`33.0463%`).
-- **Stratum 4 — Safe Host Code (`4` Rust `2,233` LOC + `7` Python `2,230` LOC):** **`4,463`** LOC (`60.9949%`).
-- **4-Strata Project-Owned Sum:** `102 + 334 + 2,418 + 4,463 = 7,317` LOC (`100.0000%`,
+- **Stratum 2 — Tier-2 Executable Models (`4` files):** **`334`** LOC (`4.4953%`; combined Tier-1 +
+  Tier-2 manual audit surface = `436 / 7,430 = 5.8681%`).
+- **Stratum 3 — Disjoint Lean Proofs (`45` files):** **`2,418`** LOC (`32.5437%`).
+- **Stratum 4 — Safe Host Code (`4` Rust `2,233` LOC + `7` Python `2,343` LOC):** **`4,576`** LOC (`61.5882%`).
+- **4-Strata Project-Owned Sum:** `102 + 334 + 2,418 + 4,576 = 7,430` LOC (`100.0000%`,
   `anti_goodhart_vendor_excluded = true`).
-- **5-Strata Full-Repo Sum (+ Stratum 5 Vendored Canon `4,109` LOC):** **`11,426`** LOC (full-repo
-  Tier-1 ratio `0.8927%`, informational only), plus `10/10` hard-negative self-test checks passing.
+- **5-Strata Full-Repo Sum (+ Stratum 5 Vendored Canon `4,109` LOC):** **`11,539`** LOC (full-repo
+  Tier-1 ratio `0.8840%`, informational only), plus `12/12` hard-negative self-test checks passing.
 
 **Limitations:** (1) Lean proofs verify source-level models rather than LLVM machine code emitted by
 `rustc`; compiler codegen, `ring`, `ml-kem`, `curve25519-dalek`, and `tokio` remain in the execution

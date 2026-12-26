@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-    <img alt="RusshCodeCert v1.0.0: Pure-Init Lean 4.37.0 and Safe Rust Real-Code Formal Verification Suite for Eugeny/russh v0.67.1" src="assets/hero-light.svg" width="100%">
+    <img alt="RusshCodeCert v1.0.1: Pure-Init Lean 4.37.0 and Safe Rust Real-Code Formal Verification Suite for Eugeny/russh v0.67.1" src="assets/hero-light.svg" width="100%">
   </picture>
 </p>
 
@@ -16,7 +16,7 @@
 [![Palomar 5/5](https://img.shields.io/badge/Palomar-5%2F5%20Kernels-0D7A44)](comparator.json)
 [![Rust Parity](https://img.shields.io/badge/Safe%20Rust%20Parity-112%2F112%20(r%3D1.0)-7C3AED)](artifacts/rust_parity_receipt.json)
 [![CVE Reintro](https://img.shields.io/badge/TempDir%20CVE--Reintro-12%2F12%20Caught-0D7A44)](artifacts/rc_cve_reintro_receipt.json)
-[![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-1.3940%25-C5221F)](docs/TRUSTED_BASE.md)
+[![Dual TCB](https://img.shields.io/badge/Tier--1%20Dual%20TCB-1.3728%25-C5221F)](docs/TRUSTED_BASE.md)
 [![License](https://img.shields.io/badge/License-MIT%20%7C%20CC0%20%7C%20CC--BY--4.0-465366)](LICENSE)
 
 **Zenodo DOI:** [`10.5281/zenodo.25631993`](https://doi.org/10.5281/zenodo.25631993) (Concept [`25631992`](https://doi.org/10.5281/zenodo.25631992)).
@@ -38,7 +38,7 @@ and bridges Lean `4.37.0` directly to live `russh` + `pageant` crates under
 | **Palomar `Challenge.lean` 5-Kernel Replay** | **5 / 5 kernels** (`con-leche`, `con-ron`, `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`), **41** anonymous `example`s, **49** `#guard_msgs` pins (`45 []`, `4 [propext]`) | [`comparator.json`](comparator.json) · [`lean/Challenge.lean`](lean/Challenge.lean) |
 | **Live Safe-Rust Differential Parity** | **112 / 112** Lean-emitted vectors (`52` accept / `60` reject, `agreement_rate = 1.0`, `pearson_r = 1.0`, `0` `unsafe`, `#![forbid(unsafe_code)]`, `ring` backend) | [`artifacts/rust_parity_receipt.json`](artifacts/rust_parity_receipt.json) · [`harness/golden_vectors_parity.rs`](harness/golden_vectors_parity.rs) |
 | **`BugInjection/` & Isolated CVE-Reintro** | **12 / 12** constructive disproofs (`0 sorry`) + **12 / 12 `PASS_BUG_CAUGHT`** in isolated `TemporaryDirectory()` (`live_repo_unchanged = true`, `W3 r = 1.0`) | [`artifacts/rc_cve_reintro_receipt.json`](artifacts/rc_cve_reintro_receipt.json) · [`patches/`](patches/) |
-| **Anti-Goodhart Dual TCB (`62` Code Files)** | **Tier-1:** `102` LOC (**`1.3940%`** `<= 5.00%` of `7,317` project LOC) · **Tier-2:** `334` LOC · **Proofs:** `2,418` LOC · **Safe Host:** `4,463` LOC · **Vendor (`4,109` LOC):** excluded (`11,426` full-repo, `0.8927%`) | [`docs/TRUSTED_BASE.md`](docs/TRUSTED_BASE.md) · [`artifacts/trust_boundary_report.json`](artifacts/trust_boundary_report.json) |
+| **Anti-Goodhart Dual TCB (`62` Code Files)** | **Tier-1:** `102` LOC (**`1.3728%`** `<= 5.00%` of `7,430` project LOC) · **Tier-2:** `334` LOC · **Proofs:** `2,418` LOC · **Safe Host:** `4,576` LOC · **Vendor (`4,109` LOC):** excluded (`11,539` full-repo, `0.8840%`) | [`docs/TRUSTED_BASE.md`](docs/TRUSTED_BASE.md) · [`artifacts/trust_boundary_report.json`](artifacts/trust_boundary_report.json) |
 | **Negative Controls & Disjoint Exports** | **12 / 12** lowercase `lean/neg/neg_01..12.lean` kernel refutations (`rc = 1`); **10 / 10** hard-negative `trust_audit` self-tests; **20** pinned upstream files; **12** v1.3 HF rows + **4** disjoint Harbor seeds (`S1`–`S4`, `0` overlap) | [`scripts/verify_all.py`](scripts/verify_all.py) · [`docs/REPORT.md`](docs/REPORT.md) |
 
 ## `12 / 12` Certified Advisory Matrix (`v0.67.1`)

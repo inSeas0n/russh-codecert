@@ -380,7 +380,30 @@ def emit_cve_reintro_spec(repo: Path) -> dict[str, Any]:
     return spec
 
 
-def emit_hf_export(repo: Path) -> dict[str, Any]:
+def emit_hf_export(repo: Path, *, live_audit: dict[str, Any] | None = None) -> dict[str, Any]:
+    from scripts.audit_live_russh import run_live_audit
+
+    audit = live_audit if live_audit is not None else run_live_audit(repo)
+    if bool(audit.get("auto_embargo_latched")) or int(audit.get("unpatched_defects_found", 0)) > 0:
+        latched = {
+            "schema_version": "hf-bug-injection-export-v1.3",
+            "project": "RusshCodeCert",
+            "upstream_repo": UPSTREAM_REPO,
+            "upstream_tag": UPSTREAM_TAG,
+            "upstream_commit": UPSTREAM_COMMIT,
+            "language": "rust",
+            "auto_embargo_latched": True,
+            "embargo_status": "embargo_unpatched_or_missing",
+            "row_count": 0,
+            "rows": [],
+        }
+        (repo / "artifacts" / "hf_bug_injection_export.json").write_text(
+            json.dumps(latched, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        raise RuntimeError(
+            "EMBARGO_LATCHED: auto_embargo_latched=True; emitted 0 rows and aborted fail-closed"
+        )
+
     rows: list[dict[str, Any]] = []
     for item in CORE_ROWS:
         if item["ghsa_id"] is not None:
@@ -485,7 +508,11 @@ def main() -> int:
     repo = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
     pin = emit_upstream_pin(repo)
     spec = emit_cve_reintro_spec(repo)
-    export = emit_hf_export(repo)
+    try:
+        export = emit_hf_export(repo)
+    except RuntimeError as exc:
+        print(f"FAIL_CLOSED: {exc}", file=sys.stderr)
+        return 2
     seeds, syms = emit_harbor_seeds(repo)
     print(
         f"Emitted upstream_pin ({pin['pinned_files_count']} files), "

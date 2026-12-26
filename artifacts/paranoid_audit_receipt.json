@@ -21,16 +21,16 @@
   "repos": [
     {
       "repo": "russh-codecert",
-      "staging": true,
+      "staging": false,
       "repo_verified": true,
-      "doi_synced": true,
+      "doi_synced": false,
       "sha256_policy": "full",
       "sha256_verified": true,
-      "sha256_count": 127,
+      "sha256_count": 128,
       "sha256_written": true,
       "ux_checked": true,
       "ux_clean": true,
-      "readme_bytes": 8020,
+      "readme_bytes": 8171,
       "readme_badges": 6,
       "readme_max_para_words": 71,
       "llms_txt_bytes": 2453,
@@ -55,8 +55,13 @@
       "palomar_ready": true,
       "tex_files": 0,
       "tex_thm_envs": 0,
-      "version": "1.0.0",
-      "violations": []
+      "version": "1.0.1",
+      "pre_mint_registry_version": "1.0.0",
+      "repo_local_violations": [],
+      "violations": [
+        "registry.ts version \"v1.0.0 live\" (normalized \"1.0.0\") != CITATION.cff \"1.0.1\"",
+        "registry.ts bibtex version \"1.0.0\" != CITATION.cff \"1.0.1\""
+      ]
     }
   ],
   "site_violations": []

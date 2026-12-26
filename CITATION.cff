@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use RusshCodeCert or its BugInjection disproof and safe Rust parity suite, please cite it as below."
 type: software
 title: "RusshCodeCert: Pure-Init Lean 4.37.0 & Safe Rust Real-Code Formal Verification Suite for Eugeny/russh (v0.67.1)"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-23"
 doi: "10.5281/zenodo.25631993"
 identifiers:
@@ -47,8 +47,8 @@ abstract: >-
   kernels, 12/12 lowercase failing negative controls, 112/112 live #![forbid(unsafe_code)] Rust
   differential parity vectors (r = 1.0, 0 unsafe, PASS_EXACT_PARITY), 12/12 isolated TempDir
   CVE-reintroduction kills (live_repo_unchanged = true, W3 r = 1.0), and an Anti-Goodhart
-  Dual-TCB Tier-1 specification boundary of 1.3940% (102 / 7,317 project-owned LOC; 0.8927%
-  across 11,426 full-repo LOC including 4,109 LOC vendored canon). Independent personal research
+  Dual-TCB Tier-1 specification boundary of 1.3728% (102 / 7,430 project-owned LOC; 0.8840%
+  across 11,539 full-repo LOC including 4,109 LOC vendored canon). Independent personal research
   by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed
   by, or sponsored by the Eugeny/russh maintainers or contributors, Google LLC, Google DeepMind,
   Alphabet Inc., or Springer Nature / Nature Portfolio.
