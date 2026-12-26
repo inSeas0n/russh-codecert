@@ -7,15 +7,15 @@
     "stratum1_tier1_security_spec_loc": 102,
     "stratum2_tier2_models_loc": 334,
     "stratum3_disjoint_proofs_loc": 2418,
-    "stratum4_safe_host_code_loc": 4576,
-    "project_owned_total_loc": 7430,
-    "tier1_pct_project_owned": 1.3728,
+    "stratum4_safe_host_code_loc": 4664,
+    "project_owned_total_loc": 7518,
+    "tier1_pct_project_owned": 1.3567,
     "partition_sum_exact": true
   },
   "five_strata_repo_sum": {
     "stratum5_vendored_canon_loc": 4109,
-    "five_strata_total_loc": 11539,
-    "tier1_pct_five_strata": 0.884
+    "five_strata_total_loc": 11627,
+    "tier1_pct_five_strata": 0.8773
   },
   "security_scans": {
     "lean_holes_found": {},
@@ -256,7 +256,7 @@
       },
       {
         "path": "scripts/audit_live_russh.py",
-        "loc": 121
+        "loc": 141
       },
       {
         "path": "scripts/build_comparator.py",
@@ -264,7 +264,7 @@
       },
       {
         "path": "scripts/emit_exports.py",
-        "loc": 499
+        "loc": 515
       },
       {
         "path": "scripts/run_cve_reintro.py",
@@ -272,7 +272,7 @@
       },
       {
         "path": "scripts/trust_audit.py",
-        "loc": 530
+        "loc": 543
       },
       {
         "path": "scripts/verify_all.py",
@@ -280,7 +280,7 @@
       },
       {
         "path": "tests/test_russh_codecert.py",
-        "loc": 493
+        "loc": 532
       }
     ],
     "stratum5_vendored_canon": [

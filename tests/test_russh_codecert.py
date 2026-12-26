@@ -376,27 +376,71 @@ def test_hf_export_and_harbor_seeds_zero_overlap() -> None:
     assert seeds["core_cve_overlap_count"] == 0
     assert seeds["core_file_overlap_count"] == 0
 
-    # ESC-03 hard negative: latched embargo MUST write 0 rows and raise fail-closed
+    # ESC-03 hard negatives: live run_live_audit (missing & unpatched) + direct CLI without PYTHONPATH
     from scripts.emit_exports import emit_hf_export
 
     with tempfile.TemporaryDirectory(prefix="russh_hf_embargo_") as td:
         tmp_repo = Path(td)
         (tmp_repo / "artifacts").mkdir(parents=True)
-        raised = False
+        # 1) Missing upstream checkout via real run_live_audit (no mock override)
+        raised_missing = False
         try:
-            emit_hf_export(
-                tmp_repo,
-                live_audit={"auto_embargo_latched": True, "unpatched_defects_found": 1},
-            )
+            emit_hf_export(tmp_repo)
         except RuntimeError as exc:
             assert "EMBARGO_LATCHED" in str(exc)
-            raised = True
-        assert raised is True
+            raised_missing = True
+        assert raised_missing is True
         latched_out = json.loads((tmp_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
         assert latched_out["row_count"] == 0
         assert latched_out["rows"] == []
         assert latched_out["auto_embargo_latched"] is True
         assert latched_out["embargo_status"] == "embargo_unpatched_or_missing"
+
+        # 2) Unpatched upstream checkout (0/15 guards) latches real run_live_audit AND CLI rc=2 without PYTHONPATH
+        (tmp_repo / "third_party" / "russh").mkdir(parents=True)
+        (tmp_repo / "artifacts" / "upstream_pin.json").write_text(
+            json.dumps(
+                {
+                    "upstream_repo": "https://github.com/Eugeny/russh",
+                    "upstream_tag": EXPECTED_UPSTREAM_TAG,
+                    "upstream_commit": EXPECTED_UPSTREAM_COMMIT,
+                    "pinned_files_count": 0,
+                    "file_sha256": {},
+                }
+            ),
+            encoding="utf-8",
+        )
+        live_unpatched = run_live_audit(tmp_repo)
+        assert live_unpatched["ok"] is False
+        assert live_unpatched["unpatched_defects_found"] == 15
+        assert live_unpatched["auto_embargo_latched"] is True
+        assert live_unpatched["status"] == "EMBARGO_UNPATCHED_DEFECT"
+
+        raised_unpatched = False
+        try:
+            emit_hf_export(tmp_repo)
+        except RuntimeError as exc:
+            assert "EMBARGO_LATCHED" in str(exc)
+            raised_unpatched = True
+        assert raised_unpatched is True
+
+        cli_repo = Path(td) / "cli_missing"
+        cli_repo.mkdir(parents=True)
+        cli_env = base_env()
+        cli_env.pop("PYTHONPATH", None)
+        proc = subprocess.run(
+            [sys.executable, "-B", str(REPO_ROOT / "scripts" / "emit_exports.py"), str(cli_repo)],
+            cwd=str(REPO_ROOT),
+            env=cli_env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert proc.returncode == 2, f"Expected rc=2, got {proc.returncode}: {proc.stderr}"
+        assert "EMBARGO_LATCHED" in proc.stderr
+        cli_out = json.loads((cli_repo / "artifacts" / "hf_bug_injection_export.json").read_text(encoding="utf-8"))
+        assert cli_out["row_count"] == 0
+        assert cli_out["auto_embargo_latched"] is True
 
     hf_cves = {r["advisory_id"] for r in hf["rows"]}
     hf_ghsas = {r["ghsa_id"] for r in hf["rows"] if r["ghsa_id"]}

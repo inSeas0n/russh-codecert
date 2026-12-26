@@ -26,8 +26,8 @@ project:
     `ring` backend (`agreement_rate = 1.0`, `pearson_r = 1.0`, 0 `unsafe`,
     `zero_day_embargo_triggered = false`), catches 12/12 historical CVE reversions in isolated
     `TemporaryDirectory()` runs (`live_repo_unchanged = true`, `w3_reintro_pearson_r = 1.0`),
-    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.3728% (102 / 7,430 project-owned
-    LOC excluding 4,109 LOC vendored canon; 11,539 full-repo LOC, full-repo ratio 0.8840%).
+    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 1.3567% (102 / 7,518 project-owned
+    LOC excluding 4,109 LOC vendored canon; 11,627 full-repo LOC, full-repo ratio 0.8773%).
     Independently replayed across 5/5 Lean 4 kernels (`con-leche`, `con-ron`,
     `lean-kernel-challenge`, `leanchecker-paranoid`, `nanoda_bin`).
   authors:

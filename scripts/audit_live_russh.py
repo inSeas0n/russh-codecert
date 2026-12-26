@@ -49,7 +49,18 @@ def lf_sha256(path: Path) -> str:
 
 
 def run_live_audit(repo: Path) -> dict[str, Any]:
-    pin = json.loads((repo / "artifacts" / "upstream_pin.json").read_text(encoding="utf-8"))
+    pin_path = repo / "artifacts" / "upstream_pin.json"
+    pin: dict[str, Any] = (
+        json.loads(pin_path.read_text(encoding="utf-8"))
+        if pin_path.is_file()
+        else {
+            "upstream_repo": "https://github.com/Eugeny/russh",
+            "upstream_tag": "v0.67.1",
+            "upstream_commit": "44cdd087752f990b02e32ed6558c39050d3bc715",
+            "pinned_files_count": 0,
+            "file_sha256": {},
+        }
+    )
     up = repo / "third_party" / "russh"
     upstream_present = up.is_dir()
 
@@ -66,8 +77,12 @@ def run_live_audit(repo: Path) -> dict[str, Any]:
     if upstream_present:
         cache: dict[str, str] = {}
         for check_id, rel, needle in SURFACE_CHECKS:
+            fp = up / rel
+            if not fp.is_file():
+                surface_results[check_id] = False
+                continue
             if rel not in cache:
-                raw = (up / rel).read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
+                raw = fp.read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
                 cache[rel] = strip_rust_comments(raw, mask_strings=False)
             surface_results[check_id] = needle in cache[rel]
     else:
@@ -94,14 +109,19 @@ def run_live_audit(repo: Path) -> dict[str, Any]:
             "total_cases": total,
         }
 
-    all_surfaces_ok = upstream_present and all(surface_results.values())
+    unpatched_defects = sum(1 for v in surface_results.values() if not v)
+    auto_embargo_latched = (not upstream_present) or (unpatched_defects > 0)
+    all_surfaces_ok = upstream_present and unpatched_defects == 0
     pins_ok = upstream_present and len(pin_mismatches) == 0
-    ok = upstream_present and pins_ok and all_surfaces_ok and ghsa_patched_verified
-    status = (
-        "CLEAR_PUBLIC_PATCHED_UPSTREAM"
-        if ok
-        else ("FAIL_UPSTREAM_CHECKOUT_MISSING" if not upstream_present else "FAIL_AUDIT_GATE")
-    )
+    ok = upstream_present and pins_ok and all_surfaces_ok and ghsa_patched_verified and not auto_embargo_latched
+    if ok:
+        status = "CLEAR_PUBLIC_PATCHED_UPSTREAM"
+    elif not upstream_present:
+        status = "FAIL_UPSTREAM_CHECKOUT_MISSING"
+    elif unpatched_defects > 0:
+        status = "EMBARGO_UNPATCHED_DEFECT"
+    else:
+        status = "FAIL_AUDIT_GATE"
     return {
         "schema_version": "russh-live-audit-v1",
         "upstream_repo": pin["upstream_repo"],
@@ -115,8 +135,8 @@ def run_live_audit(repo: Path) -> dict[str, Any]:
         "surface_checks": surface_results,
         "reintro_gate": reintro_summary,
         "ghsa_patched_verified": ghsa_patched_verified,
-        "unpatched_defects_found": 0,
-        "auto_embargo_latched": False,
+        "unpatched_defects_found": unpatched_defects,
+        "auto_embargo_latched": auto_embargo_latched,
         "status": status,
         "ok": ok,
     }

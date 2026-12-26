@@ -16,26 +16,26 @@ excluded** from both the numerator and denominator of the project-owned Tier-1 a
 (`<= 5.00%`). Both the strict 4-strata project-owned partition and the 5-strata full-repository
 sum are reported transparently below.
 
-### 1.1 Strict 4-Strata Project-Owned Partition (`7,430` LOC across `61` Project Files)
+### 1.1 Strict 4-Strata Project-Owned Partition (`7,518` LOC across `61` Project Files)
 
 | Stratum | Scope & Files | Code LOC | Share of Project LOC | Human Audit Role |
 | :--- | :--- | :---: | :---: | :--- |
-| **Stratum 1 — Tier-1 Security Spec** | [`lean/RusshCodeCert/Spec/SecuritySpec.lean`](../lean/RusshCodeCert/Spec/SecuritySpec.lean) (`1` file, `16` Tier-1 predicates/invariants covering `H01`–`H12`) | **102** | **1.3728%** (`<= 5.00%`) | Direct line-by-line human review (`3.5739%` of `2,854` project Lean LOC; `0` imports, `0` forbidden holes) |
-| **Stratum 2 — Tier-2 Executable Models** | `lean/RusshCodeCert/Spec/{SlotAAgentSignIsolation,SlotBWireKexCipher,SlotCSessionChannelLimits,VectorSchema}.lean` (`4` files) | **334** | **4.4953%** | Line-anchored semantic correspondence vs. pinned `v0.67.1` + `112/112` live safe-Rust golden-vector parity |
-| **Stratum 3 — Disjoint Lean Proofs** | `Proofs/*.lean` (`4` files, `873` LOC), `BugInjection/{All,Historical/H01..H12/*}.lean` (`37` files, `726` LOC), `{RusshCodeCert,Challenge,VerifyAxioms,EmitGoldenVectors}.lean` (`4` files, `819` LOC) (`45` files) | **2,418** | **32.5437%** | Machine-checked by **5/5** independent Lean `4.37.0` kernels (`153` project public theorems: `149 []`, `4 [propext]`; `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`) |
-| **Stratum 4 — Safe Host Code** | `4` `#![forbid(unsafe_code)]` Rust files (`2,233` LOC) + `7` Python runner/audit/verifier/test files (`2,343` LOC) (`11` files) | **4,576** | **61.5882%** | Live safe-Rust parity (`112/112`, `0` `unsafe`), isolated `TemporaryDirectory()` CVE-reintro (`12/12`), deterministic replay & `12/12` hard-negative self-tests |
-| **Project-Owned Disjoint Sum** | **`102 + 334 + 2,418 + 4,576 = 7,430` LOC (`61` project files)** | **7,430** | **100.0000%** | **Combined Tier-1 + Tier-2 manual audit surface: `436 / 7,430 = 5.8681%`** (`partition_sum_exact = true`) |
+| **Stratum 1 — Tier-1 Security Spec** | [`lean/RusshCodeCert/Spec/SecuritySpec.lean`](../lean/RusshCodeCert/Spec/SecuritySpec.lean) (`1` file, `16` Tier-1 predicates/invariants covering `H01`–`H12`) | **102** | **1.3567%** (`<= 5.00%`) | Direct line-by-line human review (`3.5739%` of `2,854` project Lean LOC; `0` imports, `0` forbidden holes) |
+| **Stratum 2 — Tier-2 Executable Models** | `lean/RusshCodeCert/Spec/{SlotAAgentSignIsolation,SlotBWireKexCipher,SlotCSessionChannelLimits,VectorSchema}.lean` (`4` files) | **334** | **4.4427%** | Line-anchored semantic correspondence vs. pinned `v0.67.1` + `112/112` live safe-Rust golden-vector parity |
+| **Stratum 3 — Disjoint Lean Proofs** | `Proofs/*.lean` (`4` files, `873` LOC), `BugInjection/{All,Historical/H01..H12/*}.lean` (`37` files, `726` LOC), `{RusshCodeCert,Challenge,VerifyAxioms,EmitGoldenVectors}.lean` (`4` files, `819` LOC) (`45` files) | **2,418** | **32.1628%** | Machine-checked by **5/5** independent Lean `4.37.0` kernels (`153` project public theorems: `149 []`, `4 [propext]`; `0 sorry`, `0 native_decide`, `0 Classical.choice`, `0 Quot.sound`) |
+| **Stratum 4 — Safe Host Code** | `4` `#![forbid(unsafe_code)]` Rust files (`2,233` LOC) + `7` Python runner/audit/verifier/test files (`2,431` LOC) (`11` files) | **4,664** | **62.0378%** | Live safe-Rust parity (`112/112`, `0` `unsafe`), isolated `TemporaryDirectory()` CVE-reintro (`12/12`), deterministic replay & `12/12` hard-negative self-tests |
+| **Project-Owned Disjoint Sum** | **`102 + 334 + 2,418 + 4,664 = 7,518` LOC (`61` project files)** | **7,518** | **100.0000%** | **Combined Tier-1 + Tier-2 manual audit surface: `436 / 7,518 = 5.7994%`** (`partition_sum_exact = true`) |
 
-### 1.2 Full 5-Strata Repository Total (`11,539` LOC across `62` Code Files)
+### 1.2 Full 5-Strata Repository Total (`11,627` LOC across `62` Code Files)
 
 | Stratum | Scope & Files | Code LOC | Share of Full Repo | Audit Role |
 | :--- | :--- | :---: | :---: | :--- |
-| **Strata 1–4 — Project-Owned Code** | All `61` project-owned `.lean`, `.rs`, and `.py` files | **7,430** | **64.3903%** | Tier-1 (`102`), Tier-2 (`334`), Disjoint Proofs (`2,418`), Safe Host (`4,576`) |
-| **Stratum 5 — Vendored Canon (Excluded from Tier-1 Denominator)** | [`lean/Vendor/ConstellationCoreSingle.lean`](../lean/Vendor/ConstellationCoreSingle.lean) (`ConstellationCore v1.5.0`, verbatim unmodified, `225,993 B`, `5,019` raw lines, `254` public canon theorems + `51` private canon lemmas) | **4,109** | **35.6097%** | SHA-256 pinned in [`artifacts/constellation_core_pin.json`](../artifacts/constellation_core_pin.json) (`81612c0a...56fc`, commit `a48bb7a7...e7d2`); machine-checked under the same `5/5` Lean `4.37.0` kernels |
-| **5-Strata Full-Repo Sum** | **`7,430 + 4,109 = 11,539` LOC (`62` frozen code files)** | **11,539** | **100.0000%** | **Full-repo Tier-1 ratio: `102 / 11,539 = 0.8840%`** (informational only; gate enforced on `1.3728%`) |
+| **Strata 1–4 — Project-Owned Code** | All `61` project-owned `.lean`, `.rs`, and `.py` files | **7,518** | **64.6598%** | Tier-1 (`102`), Tier-2 (`334`), Disjoint Proofs (`2,418`), Safe Host (`4,664`) |
+| **Stratum 5 — Vendored Canon (Excluded from Tier-1 Denominator)** | [`lean/Vendor/ConstellationCoreSingle.lean`](../lean/Vendor/ConstellationCoreSingle.lean) (`ConstellationCore v1.5.0`, verbatim unmodified, `225,993 B`, `5,019` raw lines, `254` public canon theorems + `51` private canon lemmas) | **4,109** | **35.3402%** | SHA-256 pinned in [`artifacts/constellation_core_pin.json`](../artifacts/constellation_core_pin.json) (`81612c0a...56fc`, commit `a48bb7a7...e7d2`); machine-checked under the same `5/5` Lean `4.37.0` kernels |
+| **5-Strata Full-Repo Sum** | **`7,518 + 4,109 = 11,627` LOC (`62` frozen code files)** | **11,627** | **100.0000%** | **Full-repo Tier-1 ratio: `102 / 11,627 = 0.8773%`** (informational only; gate enforced on `1.3567%`) |
 
-- **Security Scans (`artifacts/trust_boundary_report.json`):** `lean_holes_found = {}` (`0` occurrences of `sorry`, `sorryAx`, `admit`, `native_decide` across all `51` positive `.lean` modules), `rust_unsafe_found = {}` (`0` `unsafe` blocks/fns/traits/impls/attrs/`extern "..."`), `rust_missing_forbid_unsafe = []` (`4/4` harness `.rs` files enforce `#![forbid(unsafe_code)]`), and `python_forbidden_calls_found = {}` (`0` occurrences of `eval`, `exec`, `__import__`, `os.system`, `os.popen`, `pickle.loads` via zero-exemption stdlib `tokenize`).
-- **Hard-Negative Self-Test (`12/12` Passed):** `anti_goodhart_vendor_excluded`, `reject_unsafe_after_slash_star_string_literal`, `reject_commented_out_forbid_unsafe`, `reject_rust_unsafe_async_and_extern_c`, `reject_lean_sorry_after_quote_char_literal`, `reject_lean_hole_after_primed_ident`, `reject_lean_hole_after_string_literal`, `reject_python_eval_after_string_literal`, `reject_silent_pass_mirage`, and `reject_corrupt_patch_apply`.
+- **Security Scans (`artifacts/trust_boundary_report.json`):** `lean_holes_found = {}` (`0` occurrences of `sorry`, `sorryAx`, `admit`, `native_decide` across all `51` positive `.lean` modules), `rust_unsafe_found = {}` (`0` `unsafe` blocks/fns/traits/impls/attrs/`extern "..."`), `rust_missing_forbid_unsafe = []` (`4/4` harness `.rs` files enforce `#![forbid(unsafe_code)]`), and `python_forbidden_calls_found = {}` (`0` occurrences of `eval`, `exec`, `__import__`, `os.system`, `os.popen`, `pickle.loads` via zero-exemption stdlib `ast.parse`/`ast.walk` with alias & `shell=` tracking).
+- **Hard-Negative Self-Test (`12/12` Passed):** `anti_goodhart_vendor_excluded`, `reject_unsafe_after_slash_star_string_literal`, `reject_commented_out_forbid_unsafe`, `reject_rust_unsafe_async_and_extern_c`, `reject_lean_sorry_after_quote_char_literal`, `reject_lean_hole_after_primed_ident`, `reject_lean_hole_after_string_literal`, `reject_python_eval_after_string_literal`, `reject_silent_pass_mirage`, `reject_corrupt_patch_apply`, `reject_lean_interpolated_sorry` (`s!"..."`/`m!"..."`), and `reject_python_ast_aliased_forbidden_calls`.
 
 ### 1.3 Exact Reconciliation vs. `rc trust-audit boundary`
 
@@ -49,8 +49,8 @@ reporting `0` `sorry`, `0` critical Lean holes, and `beta_audit = 0.0` (`PASS_BO
 | :--- | :---: | :---: | :--- |
 | **Files Scanned** | `62` | `62` | `0` (identical file set; `third_party/` and `lean/neg/` excluded) |
 | **Lean Code LOC (`51` files)** | `6,963` (`102 + 334 + 2,418 + 4,109`) | `6,963` (`machine_verified_loc`) | **`0` LOC delta** (exact Lean comment-stripping parity) |
-| **Safe Host LOC (`11` files)** | `4,576` (`2,233` Rust + `2,343` Python) | `4,506` (`safe_host_loc`) | **`+70` LOC** — `rc` strips Python triple-quoted docstrings (`"""..."""`), whereas `scripts/trust_audit.py` strips `#` comments only and audits all non-comment/non-string Python tokens via `tokenize` |
-| **Full-Repo Code LOC** | `11,539` | `11,469` (`total_loc`) | **`+70` LOC** (100% attributable to Python docstrings above) |
+| **Safe Host LOC (`11` files)** | `4,664` (`2,233` Rust + `2,431` Python) | `4,594` (`safe_host_loc`) | **`+70` LOC** — `rc` strips Python triple-quoted docstrings (`"""..."""`), whereas `scripts/trust_audit.py` strips `#` comments only and audits all Python calls/aliases via `ast.parse`/`ast.walk` |
+| **Full-Repo Code LOC** | `11,627` | `11,557` (`total_loc`) | **`+70` LOC** (100% attributable to Python docstrings above) |
 
 ## 2. Line-Anchored Tier-2 Model & Safe Host Breakdown
 
@@ -64,7 +64,7 @@ reporting `0` `sorry`, `0` critical Lean holes, and `beta_audit = 0.0` (`PASS_BO
 | [`lean/RusshCodeCert/Spec/VectorSchema.lean`](../lean/RusshCodeCert/Spec/VectorSchema.lean) | **96** | Shared Lean golden-vector JSON schema consuming `ConstellationCore.WireJson` | `H01`–`H12` |
 | **Tier-2 Subtotal** | **334** | **20 SHA-256-Locked Upstream Files (`artifacts/upstream_pin.json`)** | **`112 / 112` Parity (`r = 1.0`)** |
 
-### 2.2 Safe Host Surface Breakdown (`4,576` LOC across `11` Files)
+### 2.2 Safe Host Surface Breakdown (`4,664` LOC across `11` Files)
 
 | File | Language | Code LOC | Verification Role |
 | :--- | :---: | :---: | :--- |
@@ -72,13 +72,13 @@ reporting `0` `sorry`, `0` critical Lean holes, and `beta_audit = 0.0` (`PASS_BO
 | [`harness/src/lib.rs`](../harness/src/lib.rs) | Rust (`forbid(unsafe)`) | **226** | Safe SSH-2 & SSH-agent wire encoder/framing helpers + `$OUT_DIR/extracted_*.rs` module re-exports |
 | [`harness/golden_vectors_parity.rs`](../harness/golden_vectors_parity.rs) | Rust (`forbid(unsafe)`) | **1,043** | Live `112/112` differential parity test driving unmodified `russh` + `pageant` (`v0.67.1`) over in-memory `tokio::io::duplex` streams |
 | [`harness/tests/bug_injection_witnesses.rs`](../harness/tests/bug_injection_witnesses.rs) | Rust (`forbid(unsafe)`) | **842** | `12/12` `WITNESS_*`-wrapped multi-hunk live regression suite for isolated TempDir CVE-reintroduction (all hunks across `H01`–`H12`) |
-| [`scripts/audit_live_russh.py`](../scripts/audit_live_russh.py) | Python | **121** | Read-only fail-closed live upstream pin + comment-stripped 15-guard surface auditor (`CLEAR_PUBLIC_PATCHED_UPSTREAM`) |
+| [`scripts/audit_live_russh.py`](../scripts/audit_live_russh.py) | Python | **141** | Read-only fail-closed live upstream pin + comment-stripped 15-guard surface auditor (`CLEAR_PUBLIC_PATCHED_UPSTREAM`) |
 | [`scripts/build_comparator.py`](../scripts/build_comparator.py) | Python | **100** | Deterministic Palomar `comparator.json` & `comparator/russh-codecert.json` builder |
-| [`scripts/emit_exports.py`](../scripts/emit_exports.py) | Python | **474** | Emits `upstream_pin.json`, `cve_reintro_spec.json`, `hf_bug_injection_export.json` & `codecert_bench_seeds.json` |
+| [`scripts/emit_exports.py`](../scripts/emit_exports.py) | Python | **515** | Emits `upstream_pin.json`, `cve_reintro_spec.json`, `hf_bug_injection_export.json` & `codecert_bench_seeds.json` |
 | [`scripts/run_cve_reintro.py`](../scripts/run_cve_reintro.py) | Python | **209** | Isolated `TemporaryDirectory()` `12/12` CVE-reintroduction callback & standalone runner with per-case build nonces |
-| [`scripts/trust_audit.py`](../scripts/trust_audit.py) | Python | **463** | Anti-Goodhart Dual-TCB scanner, literal-aware Lean/Rust/Python lexers & `12/12` hard-negative self-test |
+| [`scripts/trust_audit.py`](../scripts/trust_audit.py) | Python | **543** | Anti-Goodhart Dual-TCB scanner, literal-aware Lean/Rust/Python lexers & `12/12` hard-negative self-test |
 | [`scripts/verify_all.py`](../scripts/verify_all.py) | Python | **391** | Deterministic single-entry `--strict` verifier (`artifacts/verify_all_report.json`, zero volatile timestamps) |
-| [`tests/test_russh_codecert.py`](../tests/test_russh_codecert.py) | Python | **472** | Fail-closed `pytest` suite locking pins, Lean axioms, parity, CVE-reintro, TCB, allowlist & embargo hygiene |
+| [`tests/test_russh_codecert.py`](../tests/test_russh_codecert.py) | Python | **532** | Fail-closed `pytest` suite locking pins, Lean axioms, parity, CVE-reintro, TCB, allowlist & embargo hygiene |
 
 ## 3. Explicit Rust Harness Instrumentation Boundary (`10 + 1 + 1 = 12` CVEs)
 

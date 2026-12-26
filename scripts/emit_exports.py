@@ -12,6 +12,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 UPSTREAM_REPO = "https://github.com/Eugeny/russh"
 UPSTREAM_TAG = "v0.67.1"
 UPSTREAM_COMMIT = "44cdd087752f990b02e32ed6558c39050d3bc715"
@@ -384,7 +388,13 @@ def emit_hf_export(repo: Path, *, live_audit: dict[str, Any] | None = None) -> d
     from scripts.audit_live_russh import run_live_audit
 
     audit = live_audit if live_audit is not None else run_live_audit(repo)
-    if bool(audit.get("auto_embargo_latched")) or int(audit.get("unpatched_defects_found", 0)) > 0:
+    should_latch = (
+        bool(audit.get("auto_embargo_latched"))
+        or int(audit.get("unpatched_defects_found", 0)) > 0
+        or audit.get("upstream_checkout_present") is False
+        or audit.get("ok") is False
+    )
+    if should_latch:
         latched = {
             "schema_version": "hf-bug-injection-export-v1.3",
             "project": "RusshCodeCert",
@@ -397,6 +407,7 @@ def emit_hf_export(repo: Path, *, live_audit: dict[str, Any] | None = None) -> d
             "row_count": 0,
             "rows": [],
         }
+        (repo / "artifacts").mkdir(parents=True, exist_ok=True)
         (repo / "artifacts" / "hf_bug_injection_export.json").write_text(
             json.dumps(latched, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
@@ -506,8 +517,14 @@ def emit_harbor_seeds(repo: Path) -> tuple[dict[str, Any], int]:
 
 def main() -> int:
     repo = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path.cwd()
-    pin = emit_upstream_pin(repo)
-    spec = emit_cve_reintro_spec(repo)
+    if (repo / "third_party" / "russh").is_dir():
+        pin = emit_upstream_pin(repo)
+    else:
+        pin = {"pinned_files_count": 0}
+    if (repo / "patches" / "H01.diff").is_file():
+        spec = emit_cve_reintro_spec(repo)
+    else:
+        spec = {"cases": []}
     try:
         export = emit_hf_export(repo)
     except RuntimeError as exc:

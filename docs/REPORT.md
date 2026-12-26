@@ -32,8 +32,8 @@ vendored canon theorems (**407** public theorems total). In `lean/Challenge.lean
 **112/112** exact differential parity (`agreement_rate = 1.0`, `pearson_r = 1.0`, `52` accept /
 `60` reject, `0` `unsafe`), **12/12 `PASS_BUG_CAUGHT`** in isolated `TemporaryDirectory()`
 CVE-reintroduction runs (`live_repo_unchanged = true`, `W3 r = 1.0`), and an Anti-Goodhart Dual-TCB
-Tier-1 boundary of **1.3728%** (`102 / 7,430` project-owned code LOC `<= 5.00%`, strictly excluding
-`4,109` LOC of vendored canon; `11,539` full-repo LOC, full-repo ratio `0.8840%`).
+Tier-1 boundary of **1.3567%** (`102 / 7,518` project-owned code LOC `<= 5.00%`, strictly excluding
+`4,109` LOC of vendored canon; `11,627` full-repo LOC, full-repo ratio `0.8773%`).
 
 ---
 
@@ -182,16 +182,16 @@ Post-freeze Dual-TCB auditing (`scripts/trust_audit.py boundary --repo . --self-
 `62` code files; full breakdown and `+70`-LOC `rc trust-audit boundary` reconciliation in
 [`docs/TRUSTED_BASE.md`](TRUSTED_BASE.md)) establishes:
 
-- **Stratum 1 — Tier-1 Security Spec (`SecuritySpec.lean`):** **`102`** LOC (**`1.3728%`** of `7,430`
+- **Stratum 1 — Tier-1 Security Spec (`SecuritySpec.lean`):** **`102`** LOC (**`1.3567%`** of `7,518`
   project-owned LOC `<= 5.00%`; `0` Lean holes, `0` Rust `unsafe`, `0` Python forbidden calls).
-- **Stratum 2 — Tier-2 Executable Models (`4` files):** **`334`** LOC (`4.4953%`; combined Tier-1 +
-  Tier-2 manual audit surface = `436 / 7,430 = 5.8681%`).
-- **Stratum 3 — Disjoint Lean Proofs (`45` files):** **`2,418`** LOC (`32.5437%`).
-- **Stratum 4 — Safe Host Code (`4` Rust `2,233` LOC + `7` Python `2,343` LOC):** **`4,576`** LOC (`61.5882%`).
-- **4-Strata Project-Owned Sum:** `102 + 334 + 2,418 + 4,576 = 7,430` LOC (`100.0000%`,
+- **Stratum 2 — Tier-2 Executable Models (`4` files):** **`334`** LOC (`4.4427%`; combined Tier-1 +
+  Tier-2 manual audit surface = `436 / 7,518 = 5.7994%`).
+- **Stratum 3 — Disjoint Lean Proofs (`45` files):** **`2,418`** LOC (`32.1628%`).
+- **Stratum 4 — Safe Host Code (`4` Rust `2,233` LOC + `7` Python `2,431` LOC):** **`4,664`** LOC (`62.0378%`).
+- **4-Strata Project-Owned Sum:** `102 + 334 + 2,418 + 4,664 = 7,518` LOC (`100.0000%`,
   `anti_goodhart_vendor_excluded = true`).
-- **5-Strata Full-Repo Sum (+ Stratum 5 Vendored Canon `4,109` LOC):** **`11,539`** LOC (full-repo
-  Tier-1 ratio `0.8840%`, informational only), plus `12/12` hard-negative self-test checks passing.
+- **5-Strata Full-Repo Sum (+ Stratum 5 Vendored Canon `4,109` LOC):** **`11,627`** LOC (full-repo
+  Tier-1 ratio `0.8773%`, informational only), plus `12/12` hard-negative self-test checks passing.
 
 **Limitations:** (1) Lean proofs verify source-level models rather than LLVM machine code emitted by
 `rustc`; compiler codegen, `ring`, `ml-kem`, `curve25519-dalek`, and `tokio` remain in the execution
